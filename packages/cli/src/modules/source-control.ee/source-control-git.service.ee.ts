@@ -24,6 +24,7 @@ import {
 	SOURCE_CONTROL_DEFAULT_NAME,
 	SOURCE_CONTROL_ORIGIN,
 } from './constants';
+import { mintInstallationToken } from './source-control-github-app.helper';
 import { sourceControlFoldersExistCheck } from './source-control-helper.ee';
 import { SourceControlPreferencesService } from './source-control-preferences.service.ee';
 import type { SourceControlPreferences } from './types/source-control-preferences';
@@ -128,10 +129,28 @@ export class SourceControlGitService {
 
 		const { simpleGit } = await import('simple-git');
 
-		if (preferences.connectionType === 'https') {
-			const credentials = await this.sourceControlPreferencesService.getDecryptedHttpsCredentials();
+		if (preferences.connectionType === 'https' || preferences.connectionType === 'github_app') {
+			let username: string;
+			let password: string;
+			if (preferences.connectionType === 'github_app') {
+				// Mint a fresh installation token on every init. Tokens are short-lived
+				// (~1h) but the git client is rebuilt per operation, so each operation
+				// gets a valid token and there is no static credential to rotate/expire.
+				const installation = await mintInstallationToken({
+					appId: preferences.githubAppId as string,
+					installationId: preferences.githubAppInstallationId as string,
+					privateKey: preferences.githubAppPrivateKey as string,
+				});
+				username = 'x-access-token';
+				password = installation.token;
+			} else {
+				const credentials =
+					await this.sourceControlPreferencesService.getDecryptedHttpsCredentials();
+				username = credentials.username;
+				password = credentials.password;
+			}
 			const escapeShellArg = (arg: string) => `'${arg.replace(/'/g, "'\"'\"'")}'`;
-			const credentialScript = `!f() { echo username=${escapeShellArg(credentials.username)}; echo password=${escapeShellArg(credentials.password)}; }; f`;
+			const credentialScript = `!f() { echo username=${escapeShellArg(username)}; echo password=${escapeShellArg(password)}; }; f`;
 
 			const httpsGitOptions = {
 				...this.gitOptions,

@@ -38,8 +38,8 @@ export class SourceControlPreferences {
 	readonly keyGeneratorType?: KeyPairType;
 
 	@IsOptional()
-	@IsIn(['ssh', 'https'])
-	connectionType?: 'ssh' | 'https' = 'ssh';
+	@IsIn(['ssh', 'https', 'github_app'])
+	connectionType?: 'ssh' | 'https' | 'github_app' = 'ssh';
 
 	@IsOptional()
 	@IsString()
@@ -48,6 +48,22 @@ export class SourceControlPreferences {
 	@IsOptional()
 	@IsString()
 	httpsPassword?: string;
+
+	// --- GitHub App auth (PoC) ---
+	// Installation tokens are minted on demand from these, so no long-lived
+	// credential is persisted on the git remote side. The private key is stored
+	// encrypted (see preferences service), mirroring the HTTPS credential storage.
+	@IsOptional()
+	@IsString()
+	githubAppId?: string;
+
+	@IsOptional()
+	@IsString()
+	githubAppInstallationId?: string;
+
+	@IsOptional()
+	@IsString()
+	githubAppPrivateKey?: string;
 
 	static fromJSON(json: Partial<SourceControlPreferences>): SourceControlPreferences {
 		return new SourceControlPreferences(json);
@@ -67,6 +83,11 @@ export class SourceControlPreferences {
 			connectionType: preferences.connectionType ?? defaultPreferences.connectionType,
 			httpsUsername: preferences.httpsUsername ?? defaultPreferences.httpsUsername,
 			httpsPassword: preferences.httpsPassword ?? defaultPreferences.httpsPassword,
+			githubAppId: preferences.githubAppId ?? defaultPreferences.githubAppId,
+			githubAppInstallationId:
+				preferences.githubAppInstallationId ?? defaultPreferences.githubAppInstallationId,
+			githubAppPrivateKey:
+				preferences.githubAppPrivateKey ?? defaultPreferences.githubAppPrivateKey,
 		});
 	}
 }
