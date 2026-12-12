@@ -1,9 +1,6 @@
+// Regions where Vertex AI serves Gemini models, from
+// https://docs.cloud.google.com/gemini/platform/resources/locations
 export const regions = [
-	{
-		name: 'africa-south1',
-		displayName: 'Africa',
-		location: 'Johannesburg',
-	},
 	{
 		name: 'asia-east1',
 		displayName: 'Asia Pacific',
@@ -20,11 +17,6 @@ export const regions = [
 		location: 'Tokyo',
 	},
 	{
-		name: 'asia-northeast2',
-		displayName: 'Asia Pacific',
-		location: 'Osaka',
-	},
-	{
 		name: 'asia-northeast3',
 		displayName: 'Asia Pacific',
 		location: 'Seoul',
@@ -35,29 +27,14 @@ export const regions = [
 		location: 'Mumbai',
 	},
 	{
-		name: 'asia-south2',
-		displayName: 'Asia Pacific',
-		location: 'Delhi',
-	},
-	{
 		name: 'asia-southeast1',
 		displayName: 'Asia Pacific',
 		location: 'Jurong West',
 	},
 	{
-		name: 'asia-southeast2',
-		displayName: 'Asia Pacific',
-		location: 'Jakarta',
-	},
-	{
 		name: 'australia-southeast1',
 		displayName: 'Asia Pacific',
 		location: 'Sydney',
-	},
-	{
-		name: 'australia-southeast2',
-		displayName: 'Asia Pacific',
-		location: 'Melbourne',
 	},
 	{
 		name: 'europe-central2',
@@ -78,16 +55,6 @@ export const regions = [
 		name: 'europe-west1',
 		displayName: 'Europe',
 		location: 'St. Ghislain',
-	},
-	{
-		name: 'europe-west10',
-		displayName: 'Europe',
-		location: 'Berlin',
-	},
-	{
-		name: 'europe-west12',
-		displayName: 'Europe',
-		location: 'Turin',
 	},
 	{
 		name: 'europe-west2',
@@ -140,24 +107,9 @@ export const regions = [
 		location: 'Montréal',
 	},
 	{
-		name: 'northamerica-northeast2',
-		displayName: 'Americas',
-		location: 'Toronto',
-	},
-	{
-		name: 'northamerica-south1',
-		displayName: 'Americas',
-		location: 'Queretaro',
-	},
-	{
 		name: 'southamerica-east1',
 		displayName: 'Americas',
 		location: 'Osasco',
-	},
-	{
-		name: 'southamerica-west1',
-		displayName: 'Americas',
-		location: 'Santiago',
 	},
 	{
 		name: 'us-central1',
@@ -188,16 +140,6 @@ export const regions = [
 		name: 'us-west1',
 		displayName: 'Americas',
 		location: 'The Dalles',
-	},
-	{
-		name: 'us-west2',
-		displayName: 'Americas',
-		location: 'Los Angeles',
-	},
-	{
-		name: 'us-west3',
-		displayName: 'Americas',
-		location: 'Salt Lake City',
 	},
 	{
 		name: 'us-west4',
